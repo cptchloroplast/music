@@ -4,3 +4,4 @@ dist
 .env
 temp
 .dev.vars
+.wrangler

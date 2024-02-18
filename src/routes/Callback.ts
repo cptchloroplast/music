@@ -4,7 +4,9 @@ import type { ExecutionContext } from "@cloudflare/workers-types"
 export async function Callback(request: Request, environment: Environment, _context: ExecutionContext){
   const { searchParams, origin } = new URL(request.url)
   const state = searchParams.get("state")
-  // TODO: check state against KV
+  const saved = await environment.KV.get("state")
+  if (!state || !saved || state !== saved) return new Response("Invalid state")
+  await environment.KV.delete("state")
   const code = searchParams.get("code")
   if (!code) {
     const error = searchParams.get("error")
@@ -24,7 +26,12 @@ export async function Callback(request: Request, environment: Environment, _cont
     },
     body,
   })
-  const text = await response.text()
-  // TODO: save tokens to KV
-  return new Response(text)
+  const { access_token, refresh_token, expires_in } = await response.json<{ 
+    access_token: string,
+    refresh_token: string,
+    expires_in: number
+  }>()
+  await environment.KV.put("access_token", access_token, { expirationTtl: expires_in - 10 })
+  await environment.KV.put("refresh_token", refresh_token)
+  return new Response("success")
 }

@@ -5,7 +5,7 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "esbuild src/index.ts --bundle --outdir=dist --platform=node --format=esm",
-    "clean": "rm -r dist",
+    "clean": "rm -r dist && rm -r .wrangler",
     "prestart": "cp .env .dev.vars",
     "start": "wrangler dev"
   },
