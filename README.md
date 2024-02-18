@@ -1,2 +1,3 @@
-# spotify
-Okkema Labs Spotify Integration
+# music
+
+Spotify Integration Service

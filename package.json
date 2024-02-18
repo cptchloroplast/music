@@ -1,0 +1,34 @@
+{
+  "name": "music",
+  "version": "0.1.0",
+  "description": "Spotify Integration Service",
+  "main": "dist/index.js",
+  "scripts": {
+    "prestart": "cp .env .dev.vars",
+    "start": "wrangler dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cptchloroplast/music.git"
+  },
+  "keywords": [
+    "okkema",
+    "music",
+    "spotify"
+  ],
+  "author": "Ben Okkema <ben@okkema.org>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cptchloroplast/music/issues"
+  },
+  "homepage": "https://github.com/cptchloroplast/music#readme",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240208.0",
+    "wrangler": "^3.28.3"
+  },
+  "dependencies": {
+    "@okkema/worker": "^1.8.0",
+    "itty-router": "^4.0.27"
+  }
+}
