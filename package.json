@@ -4,9 +4,10 @@
   "description": "Spotify Integration Service",
   "main": "dist/index.js",
   "scripts": {
+    "build": "esbuild src/index.ts --bundle --outdir=dist --platform=node --format=esm",
+    "clean": "rm -r dist",
     "prestart": "cp .env .dev.vars",
-    "start": "wrangler dev",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "wrangler dev"
   },
   "repository": {
     "type": "git",
@@ -29,6 +30,7 @@
   },
   "dependencies": {
     "@okkema/worker": "^1.8.0",
+    "esbuild": "^0.20.0",
     "itty-router": "^4.0.27"
   }
 }
