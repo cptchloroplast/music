@@ -1,5 +1,5 @@
-import { OAuthClient, type TokenResponse } from "../client"
-import { Constants, Environment } from "../environment"
+import { OAuthClient, Constants, type TokenResponse } from "../client"
+import type { Environment } from "../environment"
 import type { ExecutionContext } from "@cloudflare/workers-types"
 
 export async function Callback(request: Request, environment: Environment, _context: ExecutionContext){
@@ -13,9 +13,13 @@ export async function Callback(request: Request, environment: Environment, _cont
     const error = searchParams.get(Constants.Error)
     return new Response(error)
   }
-  const url = "https://accounts.spotify.com/api/token"
-  const oauth = OAuthClient(environment.SPOTIFY_CLIENT_ID, environment.SPOTIFY_CLIENT_SECRET, url)
-  const response = await oauth.token(code, `${origin}/callback`)
+  const oauth = OAuthClient({
+    ClientId: environment.SPOTIFY_CLIENT_ID,
+    ClientSecret: environment.SPOTIFY_CLIENT_SECRET,
+    BaseUrl: environment.SPOTIFY_OAUTH_URL,
+    RedirectUrl: `${origin}/callback`
+  })
+  const response = await oauth.token(code)
   const { access_token, refresh_token, expires_in } = await response.json<TokenResponse>()
   await environment.KV.put(Constants.AccessToken, access_token, { expirationTtl: expires_in - 10 })
   await environment.KV.put(Constants.RefreshToken, refresh_token)
