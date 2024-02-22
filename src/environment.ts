@@ -6,3 +6,12 @@ export type Environment = {
   SPOTIFY_SCOPE: string
   KV: KVNamespace
 }
+
+export const Constants = {
+  State: "state",
+  Code: "code",
+  Error: "error",
+  AccessToken: "access_token",
+  RefreshToken: "refresh_token",
+  AuthorizationCode: "authorization_code",
+}

@@ -1,4 +1,4 @@
-import { Environment } from "../environment"
+import { Constants, Environment } from "../environment"
 import type { ExecutionContext } from "@cloudflare/workers-types"
 
 export async function Login(request: Request, environment: Environment, _context: ExecutionContext){
@@ -9,11 +9,11 @@ export async function Login(request: Request, environment: Environment, _context
     client_id: environment.SPOTIFY_CLIENT_ID,
     client_secret: environment.SPOTIFY_CLIENT_SECRET,
     redirect_uri: `${origin}/callback`,
-    response_type: "code",
+    response_type: Constants.Code,
     scope: environment.SPOTIFY_SCOPE,
     state,
   })
   const url = `https://accounts.spotify.com/authorize?${query.toString()}`
-  await environment.KV.put("state", state, { expirationTtl: 60 })
+  await environment.KV.put(Constants.State, state, { expirationTtl: 60 })
   return Response.redirect(url)
 }
