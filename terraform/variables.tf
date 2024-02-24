@@ -19,3 +19,4 @@ variable "SPOTIFY_CLIENT_SECRET" {
   sensitive = true
 }
 variable "SPOTIFY_SCOPE" {}
+variable "SPOTIFY_OAUTH_URL" {}

@@ -18,7 +18,7 @@ module "secrets" {
 
 module "worker" {
   source  = "app.terraform.io/okkema/worker/cloudflare"
-  version = "~> 0.6"
+  version = "~> 0.8"
 
   account_id = var.cloudflare_account_id
   zone_id    = var.cloudflare_zone_id
@@ -29,6 +29,10 @@ module "worker" {
     { name = "SPOTIFY_CLIENT_ID", value = var.SPOTIFY_CLIENT_ID },
     { name = "SPOTIFY_CLIENT_SECRET", value = var.SPOTIFY_CLIENT_SECRET },
     { name = "SPOTIFY_SCOPE", value = var.SPOTIFY_SCOPE },
+    { name = "SPOTIFY_OAUTH_URL", value = var.SPOTIFY_OAUTH_URL },
+  ]
+  kv = [
+    { binding = "KV", id = module.kv.id }
   ]
 }
 
@@ -39,4 +43,12 @@ module "application" {
 
   zone_id      = var.cloudflare_zone_id
   name         = var.github_repository
+}
+
+module "kv" {
+  source = "app.terraform.io/okkema/kv/cloudflare"
+  version = "~> 0.1"
+
+  account_id = var.cloudflare_account_id
+  title = var.github_repository
 }
