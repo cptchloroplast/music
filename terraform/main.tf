@@ -9,7 +9,7 @@ module "secrets" {
   for_each = local.secrets
 
   source  = "app.terraform.io/okkema/secret/github"
-  version = "0.2.1"
+  version = "~> 0.2"
 
   repository = var.github_repository
   key        = each.key
@@ -24,9 +24,19 @@ module "worker" {
   zone_id    = var.cloudflare_zone_id
   name       = var.github_repository
   content    = file(abspath("${path.module}/../dist/index.js"))
+  hostnames  = [var.github_repository]
   secrets = [
     { name = "SPOTIFY_CLIENT_ID", value = var.SPOTIFY_CLIENT_ID },
     { name = "SPOTIFY_CLIENT_SECRET", value = var.SPOTIFY_CLIENT_SECRET },
     { name = "SPOTIFY_SCOPE", value = var.SPOTIFY_SCOPE },
   ]
+}
+
+
+module "application" {
+  source  = "app.terraform.io/okkema/application/cloudflare"
+  version = "~> 0.5"
+
+  zone_id      = var.cloudflare_zone_id
+  name         = var.github_repository
 }
