@@ -31,7 +31,7 @@ make monitor PORT=/dev/ttyACM0
 - `kStepMs` — time between notes (currently 500 ms)
 - `kNoteMs` — note duration (currently 180 ms)
 
-Change the melody by editing `kSequence` in `libs/synth-core/src/synth_core.cpp:24`. Numbers are MIDI notes: 69 is A4 (440 Hz), and each step of 12 is one octave.
+Change the melody by editing `kSequence` in `libs/synth-core/src/synth_core.cpp`. Numbers are MIDI notes: 69 is A4 (440 Hz), and each step of 12 is one octave.
 
 ## Shared code
 
