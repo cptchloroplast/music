@@ -1,0 +1,6 @@
+.venv/
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+.DS_Store

@@ -1,0 +1,5 @@
+{
+  "name": "synth-core",
+  "version": "1.0.0",
+  "description": "Portable synthesizer primitives shared by Uno and NodeMCU firmware"
+}
