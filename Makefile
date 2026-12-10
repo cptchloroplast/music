@@ -8,7 +8,7 @@ ENV_FLAG := $(if $(ENV),-e $(ENV),)
 PORT_FLAG := $(if $(PORT),--upload-port $(PORT),)
 MONITOR_PORT_FLAG := $(if $(PORT),--port $(PORT),)
 
-.PHONY: build upload monitor devices clean
+.PHONY: build upload monitor devices clean test
 
 build:
 	$(PIO) run $(PROJECT_FLAG) $(ENV_FLAG)
@@ -24,3 +24,6 @@ devices:
 
 clean:
 	$(PIO) run $(PROJECT_FLAG) $(ENV_FLAG) -t clean
+
+test:
+	$(PIO) test -e native

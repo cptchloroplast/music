@@ -46,8 +46,18 @@ The lookup tables are marked `SYNTH_PROGMEM`, which stores them in flash rather 
 
 Copy one of the directories under `projects/`, then edit its `platformio.ini`: set `platform` and `board`, and keep the `lib_deps` line pointing at `../../libs/synth-core`. That line is what makes the shared code available to the new firmware.
 
+## Testing
+
+```sh
+make test
+```
+
+This runs the native Unity tests in `test/` against `libs/synth-core`. No board is needed. PlatformIO downloads the Unity framework on the first run. You can also run `.venv/bin/pio test -e native` directly.
+
 ## Layout
 
+- `platformio.ini` — native test environment for the shared library
+- `test/` — Unity tests for `synth-core`
 - `libs/synth-core/` — shared note frequencies and sequencer
 - `projects/uno-synth/` — Arduino Uno firmware using `tone()` on pin 9
 - `projects/nodemcu-synth/` — NodeMCU 1.0 skeleton that prints notes to serial using the same shared library
