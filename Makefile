@@ -1,5 +1,5 @@
 PIO := .venv/bin/pio
-PROJECT ?= uno-synth
+PROJECT ?= four-gang
 ENV ?=
 PORT ?=
 
@@ -8,7 +8,7 @@ ENV_FLAG := $(if $(ENV),-e $(ENV),)
 PORT_FLAG := $(if $(PORT),--upload-port $(PORT),)
 MONITOR_PORT_FLAG := $(if $(PORT),--port $(PORT),)
 
-.PHONY: build upload monitor devices clean test
+.PHONY: build upload monitor devices clean test validate-diagram
 
 build:
 	$(PIO) run $(PROJECT_FLAG) $(ENV_FLAG)
@@ -27,3 +27,6 @@ clean:
 
 test:
 	$(PIO) test -e native
+
+validate-diagram:
+	python3 scripts/validate_diagram.py

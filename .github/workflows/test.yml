@@ -23,3 +23,20 @@ jobs:
           .venv/bin/pip install platformio==6.2.0
       - name: Run native tests
         run: make test
+
+  validate-diagram:
+    name: validate diagram
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install KiCad and SVG rasterizer
+        run: |
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad librsvg2-bin
+      - name: Validate schematic and rendered docs
+        run: make validate-diagram
