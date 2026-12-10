@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "FourGang")(type "KiCad")(uri "${KIPRJMOD}/four-gang.kicad_sym")(options "")(descr "Local symbols for the four-gang control panel"))
+)

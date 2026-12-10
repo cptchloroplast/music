@@ -22,11 +22,11 @@ make monitor PORT=/dev/ttyACM0
 
 `make devices` lists attached boards. Pass `PORT` explicitly when more than one is plugged in. Use `PROJECT=nodemcu-synth` for the ESP8266 firmware, and `ENV=<name>` to override a project's default environment. `make clean` removes build artifacts.
 
-## Uno synth
+## Four-gang synth
 
-`projects/uno-synth` plays an eight-note sequence on pin 9 with Arduino's `tone()`. Connect a piezo buzzer or a small speaker with a series resistor between pin 9 and GND.
+`projects/four-gang` plays an eight-note sequence on pin 9 with Arduino's `tone()`. Connect a piezo buzzer or a small speaker with a series resistor between pin 9 and GND.
 
-`tone()` produces a 50%-duty square wave at full pin voltage, so pitch and note length are controllable but volume is not. Sketch constants in `projects/uno-synth/src/main.cpp`:
+`tone()` produces a 50%-duty square wave at full pin voltage, so pitch and note length are controllable but volume is not. Sketch constants in `projects/four-gang/src/main.cpp`:
 
 - `kStepMs` — time between notes (currently 500 ms)
 - `kNoteMs` — note duration (currently 180 ms)
@@ -54,10 +54,20 @@ make test
 
 This runs the native Unity tests in `test/` against `libs/synth-core`. No board is needed. PlatformIO downloads the Unity framework on the first run. You can also run `.venv/bin/pio test -e native` directly. The same command runs in CI via `.github/workflows/test.yml` on pushes to `main` and on pull requests.
 
+## Hardware validation
+
+`hardware/four-gang.kicad_sch` is the control-panel schematic. `hardware/` also holds the rendered PDF, SVG and PNG. To check the schematic and confirm those rendered files are up to date:
+
+```sh
+make validate-diagram
+```
+
+This runs KiCad's electrical rules check, re-exports all three images to a temporary directory, and compares them with the stored files while ignoring export timestamps. It needs `kicad-cli` and `rsvg-convert` on `PATH`.
+
 ## Layout
 
 - `platformio.ini` — native test environment for the shared library
 - `test/` — Unity tests for `synth-core`
 - `libs/synth-core/` — shared note frequencies and sequencer
-- `projects/uno-synth/` — Arduino Uno firmware using `tone()` on pin 9
+- `projects/four-gang/` — Arduino Uno firmware using `tone()` on pin 9
 - `projects/nodemcu-synth/` — NodeMCU 1.0 skeleton that prints notes to serial using the same shared library
