@@ -52,7 +52,7 @@ Copy one of the directories under `projects/`, then edit its `platformio.ini`: s
 make test
 ```
 
-This runs the native Unity tests in `test/` against `libs/synth-core`. No board is needed. PlatformIO downloads the Unity framework on the first run. You can also run `.venv/bin/pio test -e native` directly.
+This runs the native Unity tests in `test/` against `libs/synth-core`. No board is needed. PlatformIO downloads the Unity framework on the first run. You can also run `.venv/bin/pio test -e native` directly. The same command runs in CI via `.github/workflows/test.yml` on pushes to `main` and on pull requests.
 
 ## Layout
 
